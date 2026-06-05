@@ -1,0 +1,11 @@
+<div class="qr-display">
+  <h2>QR Code — Copy {{ copyId() }}</h2>
+
+  <div class="qr-image">
+    <img [src]="qrUrl()" alt="QR Code for copy {{ copyId() }}" />
+  </div>
+
+  <p class="uuid">UUID: <code>{{ copyId() }}</code></p>
+
+  <a routerLink="/copies">← Back</a>
+</div>

@@ -1,0 +1,38 @@
+<div class="member-form-container">
+  <h2>{{ isEdit() ? 'Edit Member' : 'New Member' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="field">
+      <label>Name *</label>
+      <input formControlName="name" type="text" />
+    </div>
+
+    <div class="field">
+      <label>Email *</label>
+      <input formControlName="email" type="email" />
+    </div>
+
+    <div class="field">
+      <label>Phone *</label>
+      <input formControlName="phone" type="text" />
+    </div>
+
+    @if (isEdit()) {
+    <div class="field">
+      <label>Status</label>
+      <select formControlName="status">
+        @for (s of statuses; track s) {
+        <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Saving...' : 'Save' }}
+      </button>
+      <a routerLink="/members">Cancel</a>
+    </div>
+  </form>
+</div>

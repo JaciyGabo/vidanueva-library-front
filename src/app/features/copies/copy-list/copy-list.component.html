@@ -1,0 +1,30 @@
+<div class="copy-list-container">
+  <h2>Copies for Book #{{ bookId }}</h2>
+  <a routerLink="/copies/new" [queryParams]="{ bookId }" class="btn btn-primary">Add Copy</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>UUID</th>
+        <th>State</th>
+        <th>Availability</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (copy of copies(); track copy.id) {
+      <tr>
+        <td><code>{{ copy.id }}</code></td>
+        <td>{{ copy.state }}</td>
+        <td>{{ copy.availability }}</td>
+        <td>
+          <a [routerLink]="['/copies', copy.id, 'qr']">QR</a> |
+          <button (click)="deleteCopy(copy.id)">Delete</button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  <a routerLink="/books">← Back to Books</a>
+</div>

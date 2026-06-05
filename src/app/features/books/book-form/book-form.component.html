@@ -1,0 +1,53 @@
+<div class="book-form-container">
+  <h2>{{ isEdit() ? 'Edit Book' : 'New Book' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="field">
+      <label>ISBN</label>
+      <div class="isbn-row">
+        <input formControlName="isbn" type="text" />
+        <button type="button" (click)="lookupIsbn()" [disabled]="!form.get('isbn')?.value">
+          Lookup
+        </button>
+        @if (lookedUp()) { <span class="hint">Data filled from Google Books</span> }
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Title *</label>
+      <input formControlName="title" type="text" />
+    </div>
+
+    <div class="field">
+      <label>Author *</label>
+      <input formControlName="author" type="text" />
+    </div>
+
+    <div class="field">
+      <label>Publisher</label>
+      <input formControlName="publisher" type="text" />
+    </div>
+
+    <div class="field">
+      <label>Year *</label>
+      <input formControlName="year" type="number" />
+    </div>
+
+    <div class="field">
+      <label>Category</label>
+      <input formControlName="category" type="text" />
+    </div>
+
+    <div class="field">
+      <label>Synopsis</label>
+      <textarea formControlName="synopsis"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Saving...' : 'Save' }}
+      </button>
+      <a routerLink="/books">Cancel</a>
+    </div>
+  </form>
+</div>

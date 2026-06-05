@@ -1,0 +1,27 @@
+<div class="loan-form-container">
+  <h2>New Loan</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="field">
+      <label>Copy UUID *</label>
+      <input formControlName="copyId" type="text" placeholder="e.g. 550e8400-e29b-41d4-a716-446655440000" />
+    </div>
+
+    <div class="field">
+      <label>Member ID *</label>
+      <input formControlName="memberId" type="number" />
+    </div>
+
+    <div class="field">
+      <label>Due Date *</label>
+      <input formControlName="dueDate" type="date" />
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Creating...' : 'Create Loan' }}
+      </button>
+      <a routerLink="/loans">Cancel</a>
+    </div>
+  </form>
+</div>

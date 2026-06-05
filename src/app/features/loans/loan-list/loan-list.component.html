@@ -1,0 +1,41 @@
+<div class="loan-list-container">
+  <h2>Loans</h2>
+  <a routerLink="new" class="btn btn-primary">New Loan</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Copy</th>
+        <th>Member</th>
+        <th>Loan Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (loan of loans(); track loan.id) {
+      <tr>
+        <td>{{ loan.id }}</td>
+        <td>{{ loan.copy?.book?.title || loan.copyId }}</td>
+        <td>{{ loan.member?.name || loan.memberId }}</td>
+        <td>{{ loan.loanDate | date:'shortDate' }}</td>
+        <td>{{ loan.dueDate | date:'shortDate' }}</td>
+        <td>{{ loan.status }}</td>
+        <td>
+          @if (loan.status === 'Active') {
+          <button (click)="returnLoan(loan.id)">Return</button>
+          }
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="page() === 1">Previous</button>
+    <span>Page {{ page() }} (Total: {{ total() }})</span>
+    <button (click)="nextPage()" [disabled]="!hasMore">Next</button>
+  </div>
+</div>

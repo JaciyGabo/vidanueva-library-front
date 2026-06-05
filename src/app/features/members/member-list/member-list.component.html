@@ -1,0 +1,41 @@
+<div class="member-list-container">
+  <h2>Members</h2>
+  <a routerLink="new" class="btn btn-primary">Add Member</a>
+
+  <div class="filters">
+    <button (click)="filterByStatus('')" [class.active]="!statusFilter()">All</button>
+    <button (click)="filterByStatus('Active')" [class.active]="statusFilter() === 'Active'">Active</button>
+    <button (click)="filterByStatus('Suspended')" [class.active]="statusFilter() === 'Suspended'">Suspended</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (member of members(); track member.id) {
+      <tr>
+        <td>{{ member.name }}</td>
+        <td>{{ member.email }}</td>
+        <td>{{ member.phone }}</td>
+        <td>{{ member.status }}</td>
+        <td>
+          <a [routerLink]="[member.id, 'edit']">Edit</a>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="page() === 1">Previous</button>
+    <span>Page {{ page() }} (Total: {{ total() }})</span>
+    <button (click)="nextPage()" [disabled]="!hasMore">Next</button>
+  </div>
+</div>

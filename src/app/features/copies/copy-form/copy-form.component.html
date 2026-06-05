@@ -1,0 +1,26 @@
+<div class="copy-form-container">
+  <h2>New Copy</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="field">
+      <label>Book ID *</label>
+      <input formControlName="bookId" type="number" />
+    </div>
+
+    <div class="field">
+      <label>Physical State *</label>
+      <select formControlName="state">
+        @for (s of states; track s) {
+        <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Creating...' : 'Create Copy' }}
+      </button>
+      <a routerLink="/copies">Cancel</a>
+    </div>
+  </form>
+</div>
